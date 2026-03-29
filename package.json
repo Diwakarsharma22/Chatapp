@@ -9,14 +9,14 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/diwakarsharma/ChatApp.git"
+		"url": "git+https://github.com/Diwakarsharma22/Chatapp.git"
 	},
 	"author": "diwakar sharma",
 	"license": "MIT",
 	"bugs": {
-		"url": "https://github.com/diwakarsharma/ChatApp/issues"
+		"url": "https://github.com/Diwakarsharma22/Chatapp/issues"
 	},
-	"homepage": "https://github.com/diwakarsharma/ChatApp#readme",
+	"homepage": "https://github.com/Diwakarsharma22/Chatapp#readme",
 	"dependencies": {
 		"express": "^4.21.2",
 		"moment": "^2.29.4",
