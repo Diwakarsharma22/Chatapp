@@ -9,31 +9,33 @@ const {
 	userLeave,
 	getRoomUsers,
 } = require('./utils/users');
+
 const app = express();
-const port = 3000 || process.env.PORT;
+const port = process.env.PORT || 3000;
+
 const server = http.createServer(app);
 const io = socketio(server);
 
 app.use(express.static(path.join(__dirname, 'public')));
+
+// fallback route
+app.get("*", (req, res) => {
+	res.sendFile(path.join(__dirname, "public/index.html"));
+});
+
 const botName = 'J.A.R.V.I.S(Bot) ';
 
 io.on('connection', (socket) => {
 	socket.on('joinRoom', ({ username, room }) => {
 		const user = userJoin(socket.id, username, room);
 		socket.join(user.room);
-		//Welcome message
+
 		socket.emit('message', formatMessage(botName, 'Welcome to chatcord'));
 
-		//Broadcast when user connects
-		socket.broadcast
-			.to(user.room)
-			.emit(
-				'message',
-				formatMessage(
-					botName,
-					` ${user.username} has entered the chat`,
-				),
-			);
+		socket.broadcast.to(user.room).emit(
+			'message',
+			formatMessage(botName, `${user.username} has entered the chat`)
+		);
 
 		io.to(user.room).emit('roomUsers', {
 			room: user.room,
@@ -45,14 +47,15 @@ io.on('connection', (socket) => {
 		const user = getCurrentUser(socket.id);
 		io.to(user.room).emit('message', formatMessage(user.username, msg));
 	});
-	//Runs when client disconnects
+
 	socket.on('disconnect', () => {
 		const user = userLeave(socket.id);
 		if (user) {
 			io.to(user.room).emit(
 				'message',
-				formatMessage(botName, `${user.username} has left the chat`),
+				formatMessage(botName, `${user.username} has left the chat`)
 			);
+
 			io.to(user.room).emit('roomUsers', {
 				room: user.room,
 				users: getRoomUsers(user.room),
@@ -61,4 +64,4 @@ io.on('connection', (socket) => {
 	});
 });
 
-server.listen(port, () => console.log('Server running on  3000'));
+server.listen(port, () => console.log(`Server running on ${port}`));
